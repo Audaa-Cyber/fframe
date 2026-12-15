@@ -81,3 +81,5 @@ This file records implementation decisions, repository inspections, commands/too
 - Frames 171–187 visibly contain the “Comment ‘LINK’” call-to-action.
 - To remove that section without repainting or altering any source image, playback is capped at frame 170. All 187 source images remain available in the imported asset directory, but the scroll timeline ends on frame 170.
 - This is a deliberate trim of the final 17 frames, not an image edit.
+
+- Final documentation check found and corrected a stale README range (0–186); the active scroll range is 0–169, corresponding to source frames 1–170.
