@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 
-const FRAME_COUNT = 187;
+const FRAME_COUNT = 170;
 const CACHE_LIMIT = 12;
 
 function frameUrl(index) {
