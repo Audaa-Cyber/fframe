@@ -74,3 +74,10 @@ This file records implementation decisions, repository inspections, commands/too
 - Cleanup operations completed successfully through GitHub.
 
 - Tightened the mobile-only gate to a phone-sized viewport (max-width 767px), rather than treating every coarse-pointer tablet or touch desktop as a phone.
+
+
+### Source-frame visual inspection and CTA removal
+- Generated and inspected a contact sheet from the supplied ZIP to locate the ending CTA.
+- Frames 171–187 visibly contain the “Comment ‘LINK’” call-to-action.
+- To remove that section without repainting or altering any source image, playback is capped at frame 170. All 187 source images remain available in the imported asset directory, but the scroll timeline ends on frame 170.
+- This is a deliberate trim of the final 17 frames, not an image edit.
