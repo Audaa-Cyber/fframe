@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -19,6 +19,9 @@ export default function App() {
   const [mobile, setMobile] = useState(isMobile);
   const [ready, setReady] = useState(false);
   const [frameError, setFrameError] = useState(false);
+
+  const handleReady = useCallback(() => setReady(true), []);
+  const handleError = useCallback(() => setFrameError(true), []);
 
   useEffect(() => {
     const media = window.matchMedia('(max-width: 767px), (pointer: coarse)');
@@ -44,8 +47,7 @@ export default function App() {
       anticipatePin: 1,
       invalidateOnRefresh: true,
       onUpdate: (self) => {
-        const frame = Math.round(self.progress * (FRAME_COUNT - 1));
-        frameController.current?.goTo(frame);
+        frameController.current?.goTo(Math.round(self.progress * (FRAME_COUNT - 1)));
       },
       onRefresh: (self) => {
         frameController.current?.goTo(Math.round(self.progress * (FRAME_COUNT - 1)));
@@ -71,8 +73,8 @@ export default function App() {
         <div className="stage" ref={stage}>
           <FrameSequence
             controllerRef={frameController}
-            onReady={() => setReady(true)}
-            onError={() => setFrameError(true)}
+            onReady={handleReady}
+            onError={handleError}
           />
           {!ready && (
             <div className="frame-status" role="status">
