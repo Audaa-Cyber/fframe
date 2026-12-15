@@ -72,3 +72,5 @@ This file records implementation decisions, repository inspections, commands/too
 - Deleted `src/sceneCopy.js` because text scene overlays are not used in a frame-for-frame recreation.
 - The old Three.js implementation is now removed rather than merely left unused.
 - Cleanup operations completed successfully through GitHub.
+
+- Tightened the mobile-only gate to a phone-sized viewport (max-width 767px), rather than treating every coarse-pointer tablet or touch desktop as a phone.
