@@ -46,33 +46,25 @@ export default function FrameSequence({ controllerRef, onReady, onError }) {
       const scale = Math.min(width / image.naturalWidth, height / image.naturalHeight);
       const drawWidth = image.naturalWidth * scale;
       const drawHeight = image.naturalHeight * scale;
-      const x = (width - drawWidth) / 2;
-      const y = (height - drawHeight) / 2;
-      context.drawImage(image, x, y, drawWidth, drawHeight);
+      context.drawImage(image, (width - drawWidth) / 2, (height - drawHeight) / 2, drawWidth, drawHeight);
     };
 
     const trimCache = () => {
       if (cache.size <= CACHE_LIMIT) return;
-      const keep = new Set([
-        currentFrame,
-        currentFrame - 1,
-        currentFrame + 1,
-        currentFrame + 2
-      ]);
+      const keep = new Set([currentFrame, currentFrame - 1, currentFrame + 1, currentFrame + 2]);
       for (const key of cache.keys()) {
         if (cache.size <= CACHE_LIMIT) break;
         if (!keep.has(key)) cache.delete(key);
       }
     };
 
-    const loadFrame = (index, shouldDraw = false) => {
+    const loadFrame = (index) => {
       if (index < 0 || index >= FRAME_COUNT || disposed) return;
       const cached = cache.get(index);
       if (cached) {
-        // Refresh insertion order so recently used images stay in the small cache.
         cache.delete(index);
         cache.set(index, cached);
-        if (shouldDraw && index === currentFrame && cached.complete) draw(cached);
+        if (index === currentFrame && cached.complete && cached.naturalWidth) draw(cached);
         return;
       }
 
@@ -85,7 +77,8 @@ export default function FrameSequence({ controllerRef, onReady, onError }) {
           didBecomeReady = true;
           onReady?.();
         }
-        if (shouldDraw && index === currentFrame) draw(image);
+        // A prefetched image may become the active frame before it finishes loading.
+        if (index === currentFrame) draw(image);
         trimCache();
       };
       image.onerror = () => {
@@ -98,9 +91,7 @@ export default function FrameSequence({ controllerRef, onReady, onError }) {
     const goTo = (requestedFrame) => {
       const next = Math.max(0, Math.min(FRAME_COUNT - 1, Math.round(requestedFrame)));
       currentFrame = next;
-      loadFrame(next, true);
-
-      // Small directional neighborhood: avoids decoding all 187 images into memory.
+      loadFrame(next);
       loadFrame(next + 1);
       loadFrame(next + 2);
       loadFrame(next - 1);
