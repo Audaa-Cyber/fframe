@@ -23,7 +23,7 @@ export default function App() {
         scrollTrigger: {
           trigger: '.experience',
           start: 'top top',
-          end: '+=6500',
+          end: '+=7500',
           scrub: 1,
           pin: '.stage',
           anticipatePin: 1,
@@ -44,7 +44,7 @@ export default function App() {
         timeline.fromTo(el, { autoAlpha: 0, y: 35, scale: 0.97 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.42 }, index - 1 + 0.16);
       });
       timeline.to('.scroll-hint', { autoAlpha: 0, duration: 0.15 }, 0.5);
-      timeline.to('.final-mark', { autoAlpha: 1, y: 0, duration: 0.3 }, 6.2);
+      timeline.to('.final-mark', { autoAlpha: 1, y: 0, duration: 0.3 }, 7.2);
 
       return () => { timeline.scrollTrigger?.kill(); timeline.kill(); };
     });
@@ -73,7 +73,7 @@ export default function App() {
             {scenes.map((scene, index) => (
               <article className="scene-copy" data-scene={scene.id} key={scene.id}>
                 <span className="eyebrow">{scene.eyebrow}</span>
-                <h1>{scene.title}<br/><em>{scene.subtitle}</em></h1>
+                <h1>{scene.title}{scene.subtitle && <><br/><em>{scene.subtitle}</em></>}</h1>
                 <p>{scene.kicker}</p>
                 <span className="scene-number">0{index + 1} / 07</span>
               </article>
