@@ -43,7 +43,7 @@ Open the local URL on a phone, or use mobile device emulation. Desktop displays 
 
 ## Scroll behavior
 - The stage is pinned while the user scrolls.
-- ScrollTrigger progress maps linearly to frame indices 0–186.
+- ScrollTrigger progress maps linearly to playback frame indices 0–169 (source frames 1–170).
 - Scrolling down advances through the source sequence; scrolling up reverses it.
 - The canvas preserves the full 9:16 frame without cropping.
 - Only a small neighborhood of images is decoded/cached at once; there are no per-frame React renders.
