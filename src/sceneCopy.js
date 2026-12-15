@@ -1,9 +1,10 @@
 export const scenes = [
-  { id: 'intro', eyebrow: 'A NEW WAY TO CREATE', title: 'EDITORS', subtitle: 'DON’T WAIT.', kicker: 'Make every second count.' },
-  { id: 'problem', eyebrow: 'THE OLD WAY', title: 'STOP', subtitle: 'WASTING HOURS', kicker: 'Searching for ideas. Searching for ideas.' },
-  { id: 'pressure', eyebrow: 'THE REAL COST', title: 'WHILE CLIENTS', subtitle: 'ARE WAITING.', kicker: 'Your next move should already be ready.' },
-  { id: 'product', eyebrow: 'INTRODUCING', title: 'EarnEdits', subtitle: '.com', kicker: 'A smarter way to find what works.' },
-  { id: 'library', eyebrow: 'BUILT FOR CREATORS', title: 'REAL OPEN', subtitle: 'AEP FILES', kicker: 'Explore the structure behind the edit.' },
-  { id: 'showcase', eyebrow: 'LESS GUESSING', title: 'MORE', subtitle: 'CREATING.', kicker: 'Proven ideas. Your own execution.' },
-  { id: 'closing', eyebrow: 'MAKE YOUR NEXT EDIT COUNT', title: 'JUST', subtitle: 'RE-EDIT IT.', kicker: 'Start with an idea that already works.' }
+  { id: 'intro', eyebrow: 'THE EDITOR’S DESK', title: 'EDITORS', subtitle: '', kicker: 'A better way to build your next edit.' },
+  { id: 'problem', eyebrow: 'THE PROBLEM', title: 'STOP', subtitle: 'WASTING HOURS', kicker: 'Searching for ideas.' },
+  { id: 'search', eyebrow: 'THE LOOP', title: 'SEARCHING', subtitle: 'FOR IDEAS', kicker: 'While the next project is already waiting.' },
+  { id: 'pressure', eyebrow: 'TIME IS MOVING', title: 'WHILE CLIENTS', subtitle: 'ARE WAITING.', kicker: 'You need a better starting point.' },
+  { id: 'product', eyebrow: 'A DIFFERENT APPROACH', title: 'I FOUND', subtitle: 'EarnEdits.com', kicker: 'Find the building blocks behind great edits.' },
+  { id: 'library', eyebrow: 'OPEN THE PROJECT', title: 'REAL OPEN', subtitle: 'AEP FILES', kicker: 'Explore the actual project files.' },
+  { id: 'showcase', eyebrow: 'MORE THAN INSPIRATION', title: 'LESS', subtitle: 'GUESSWORK.', kicker: 'Browse ideas, projects and editing resources.' },
+  { id: 'closing', eyebrow: 'MAKE YOUR NEXT EDIT COUNT', title: 'JUST RE-EDIT', subtitle: 'PROVEN IDEAS.', kicker: 'Find your next starting point.' }
 ];
