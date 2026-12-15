@@ -9,7 +9,7 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 const FRAME_COUNT = 187;
 
 function isMobile() {
-  return window.matchMedia('(max-width: 767px), (pointer: coarse)').matches;
+  return window.matchMedia('(max-width: 767px)').matches;
 }
 
 export default function App() {
@@ -24,7 +24,7 @@ export default function App() {
   const handleError = useCallback(() => setFrameError(true), []);
 
   useEffect(() => {
-    const media = window.matchMedia('(max-width: 767px), (pointer: coarse)');
+    const media = window.matchMedia('(max-width: 767px)');
     const update = () => setMobile(media.matches);
     media.addEventListener?.('change', update);
     window.addEventListener('resize', update);
