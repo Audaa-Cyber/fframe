@@ -65,3 +65,10 @@ This file records implementation decisions, repository inspections, commands/too
 ### Verification status
 - GitHub file writes succeeded for the app, styles, package manifest, import script, README, and frame renderer.
 - No local `npm install`, `npm run import:frames`, `npm run build`, or mobile browser test has been executed in this environment. The current branch therefore remains unverified.
+
+
+### Cleanup
+- Deleted `src/components/ThreeStage.jsx` so the old procedural statue/laptop implementation is no longer part of the project.
+- Deleted `src/sceneCopy.js` because text scene overlays are not used in a frame-for-frame recreation.
+- The old Three.js implementation is now removed rather than merely left unused.
+- Cleanup operations completed successfully through GitHub.
