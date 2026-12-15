@@ -39,3 +39,29 @@ This file records implementation decisions, repository inspections, commands/too
 ### Errors and failed lookups
 - Repository file lookups for `src/index.css`, `src/components/Experience.jsx`, `src/components/Scene.jsx`, `src/animations/timeline.js`, and `public/favicon.svg` returned GitHub 404 / NOT_FOUND because those paths do not exist in the current repository. The actual files were found at `src/styles.css`, `src/components/ThreeStage.jsx`, and `src/sceneCopy.js`.
 - No production build or browser test has been run as part of this correction yet. Do not treat the corrected implementation as verified until those checks pass.
+
+
+## 2026-12-16 — Frame-sequence implementation pass
+
+### Changes committed
+- Replaced the procedural Three.js scene and animated copy overlays with a single canvas displaying the original image sequence.
+- Added `src/components/FrameSequence.jsx`: draws one active WebP frame at a time, preserves the full 9:16 composition, keeps a small 12-image cache, preloads nearby frames, and does not trigger React renders per scroll update.
+- Updated `src/App.jsx`: GSAP ScrollTrigger pins the mobile stage and maps scroll progress to frame indices 0–186. Reverse scrolling selects earlier frames.
+- Replaced the styles with a full-screen frame canvas and a desktop-only prompt.
+- Updated the import script to convert source JPEG frames to WebP quality 72 under `public/frames/`.
+- Removed Three.js from runtime dependencies; retained GSAP + ScrollTrigger. Added Sharp and fflate as development tooling for offline import.
+- Updated README with import/run instructions and the frame-sequence architecture.
+- No comments-section link or separate CTA overlay is rendered. The frames themselves remain untouched.
+
+### Performance observations
+- The original ZIP is about 53.5 MB. A full local conversion-size pass with Pillow/WebP quality 72 estimated about 4.43 MiB for all 187 images. The Sharp importer will report its actual output size when run.
+- Frame images are not yet committed to the repository. The archive is attached to the conversation, not present as a repository asset; the user must run the documented import command locally and deploy/commit the generated `public/frames/` directory.
+- The app intentionally uses Canvas 2D rather than Three.js; no 3D renderer or 3D model is needed for frame scrubbing.
+
+### Code review correction
+- Stabilized the App callbacks passed into the frame renderer so its image cache/controller does not reset after the initial loading state update.
+- Fixed a prefetch race: a frame that was initially prefetched but became active before its load completed now draws as soon as it finishes.
+
+### Verification status
+- GitHub file writes succeeded for the app, styles, package manifest, import script, README, and frame renderer.
+- No local `npm install`, `npm run import:frames`, `npm run build`, or mobile browser test has been executed in this environment. The current branch therefore remains unverified.
