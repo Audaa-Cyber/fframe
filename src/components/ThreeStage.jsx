@@ -61,6 +61,48 @@ export default function ThreeStage({ progressRef }) {
     shoulder.scale.set(1.28, 0.7, 0.82);
     statue.add(shoulder);
 
+    const joint = (position, scale, material = stone) => {
+      const mesh = new THREE.Mesh(new THREE.SphereGeometry(0.2, 12, 10), material);
+      mesh.position.set(...position);
+      mesh.scale.set(...scale);
+      statue.add(mesh);
+      return mesh;
+    };
+    const limb = (from, to, radius, material = stone) => {
+      const a = new THREE.Vector3(...from), b = new THREE.Vector3(...to);
+      const direction = new THREE.Vector3().subVectors(b, a);
+      const mesh = new THREE.Mesh(new THREE.CylinderGeometry(radius * 0.78, radius, direction.length(), 12), material);
+      mesh.position.copy(a).add(b).multiplyScalar(0.5);
+      mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), direction.normalize());
+      statue.add(mesh);
+      return mesh;
+    };
+
+    // Seated silhouette, folded robe and raised arm to echo the source sculpture.
+    limb([-0.48, -0.82, 0.05], [-1.02, -1.18, 0.35], 0.34, darkStone);
+    limb([0.35, -0.83, 0.02], [0.88, -1.2, 0.32], 0.34, darkStone);
+    joint([-1.02, -1.18, 0.35], [0.38, 0.3, 0.42], darkStone);
+    joint([0.88, -1.2, 0.32], [0.38, 0.3, 0.42], darkStone);
+
+    // Arm lifted beside the head; the hand is a compact sculptural fist.
+    limb([0.48, 0.05, 0.02], [0.86, 0.58, 0.12], 0.22, stone);
+    joint([0.86, 0.58, 0.12], [0.24, 0.24, 0.22], stone);
+    limb([0.86, 0.58, 0.12], [0.78, 1.18, 0.16], 0.19, stone);
+    joint([0.78, 1.18, 0.16], [0.23, 0.27, 0.2], stone);
+    joint([0.78, 1.42, 0.16], [0.2, 0.23, 0.18], stone);
+    for (let i = 0; i < 3; i++) {
+      joint([0.64 + i * 0.12, 1.53, 0.18], [0.055, 0.14, 0.06], stone);
+    }
+
+    // Draped robe folds add a readable classical-statue silhouette without a heavy mesh.
+    for (let i = 0; i < 5; i++) {
+      const fold = new THREE.Mesh(new THREE.CapsuleGeometry(0.045, 0.72, 3, 6), darkStone);
+      fold.position.set(-0.38 + i * 0.19, -0.46, 0.48);
+      fold.rotation.z = -0.28 + i * 0.09;
+      fold.scale.set(1, 1, 0.35);
+      statue.add(fold);
+    }
+
     const pedestal = new THREE.Mesh(new THREE.CylinderGeometry(0.78, 0.9, 0.34, 16), plinthMat);
     pedestal.position.y = -1.55;
     statue.add(pedestal);
