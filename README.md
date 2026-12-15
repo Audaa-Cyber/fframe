@@ -1,6 +1,6 @@
 # FFRAME
 
-A mobile-only, scroll-scrubbed recreation of the supplied video using the **actual 187 extracted frames**. The page does not rebuild the scenes in 3D: scrolling selects and displays the corresponding original frame, and scrolling upward reverses through the sequence.
+A mobile-only, scroll-scrubbed recreation of the supplied video using the **actual extracted video frames**. The page does not rebuild the scenes in 3D: scrolling selects and displays the corresponding original frame, and scrolling upward reverses through the sequence. The archive has 187 frames; playback intentionally stops at frame 170 because frames 171–187 contain the comment-link CTA the user asked to remove.
 
 ## Stack
 - React + Vite
