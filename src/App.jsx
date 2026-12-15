@@ -6,7 +6,7 @@ import FrameSequence from './components/FrameSequence.jsx';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-const FRAME_COUNT = 187;
+const FRAME_COUNT = 170;
 
 function isMobile() {
   return window.matchMedia('(max-width: 767px)').matches;
@@ -81,7 +81,7 @@ export default function App() {
               {frameError ? 'FRAMES NOT FOUND — RUN THE FRAME IMPORT SCRIPT' : 'PREPARING ORIGINAL FRAMES'}
             </div>
           )}
-          <span className="sr-only">Scroll down to advance through all 187 original video frames. Scroll up to reverse.</span>
+          <span className="sr-only">Scroll down to advance through the original video frames (ending before the comment-link CTA). Scroll up to reverse.</span>
         </div>
       </section>
     </main>
