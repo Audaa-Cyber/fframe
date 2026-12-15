@@ -1,38 +1,54 @@
 # FFRAME
 
-A mobile-first, scroll-driven recreation of the supplied 18.7-second motion-design reference.
+A mobile-only, scroll-scrubbed recreation of the supplied video using the **actual 187 extracted frames**. The page does not rebuild the scenes in 3D: scrolling selects and displays the corresponding original frame, and scrolling upward reverses through the sequence.
 
 ## Stack
 - React + Vite
-- GSAP + ScrollTrigger for scrubbed scene timelines
-- Three.js for the full 3D scene reconstruction
-- CSS for typography, overlays and interface composition
+- GSAP + ScrollTrigger for pinned, scrubbed scrolling
+- Canvas 2D for drawing one frame at a time
+- WebP frames for a much smaller mobile download
+- Sharp + fflate for offline frame import/optimization
 
-Anime.js is intentionally not included: GSAP owns the animation timeline.
+Three.js and Anime.js are not used. The original frames already contain the statue, laptop, text, lighting and transitions, so reconstructing those elements would be unnecessary and visually inaccurate.
 
-## Run locally
+## 1. Install
 ```bash
 npm install
+```
+
+## 2. Import the supplied frames
+The uploaded archive is not committed to this repository. Put the ZIP somewhere on your computer and run:
+
+```bash
+npm run import:frames -- /absolute/path/to/From_Klickpin_com-_1029142952365661463-pin-id-1029142952365661463_frames.zip
+```
+
+On Windows PowerShell, use the actual path, for example:
+
+```powershell
+npm run import:frames -- "C:\Users\YOUR_USER\Downloads\From_Klickpin_com-_1029142952365661463-pin-id-1029142952365661463_frames.zip"
+```
+
+The importer converts the 187 JPEGs to WebP at quality 72 and writes:
+`public/frames/frame_001.webp` through `public/frames/frame_187.webp`.
+
+The source archive is about 53.5 MB. A local sample-based conversion estimate for all frames is about 4.43 MiB; the importer prints the exact resulting size when it runs.
+
+## 3. Run
+```bash
 npm run dev
 ```
 
-Open the local URL on a phone, or use your browser's mobile device emulation.
+Open the local URL on a phone, or use mobile device emulation. Desktop displays a mobile-only prompt.
 
-## Reference frames
-The supplied archive contains 187 JPEG reference frames sampled at 10 fps. Keep the archive outside the app bundle and import it for analysis with:
+## Scroll behavior
+- The stage is pinned while the user scrolls.
+- ScrollTrigger progress maps linearly to frame indices 0–186.
+- Scrolling down advances through the source sequence; scrolling up reverses it.
+- The canvas preserves the full 9:16 frame without cropping.
+- Only a small neighborhood of images is decoded/cached at once; there are no per-frame React renders.
 
-```bash
-npm run import:frames -- /absolute/path/to/frames.zip
-```
-
-The importer places the images in `public/reference-frames/`. These are visual references, not runtime animation frames. The production experience should render the scenes as native 3D geometry and HTML/CSS rather than shipping all 187 images to visitors.
-
-## Current implementation
-The first pass establishes the mobile-only pinned scroll stage, seven scrubbed copy beats, and a lightweight procedural Three.js statue/laptop scene. The 3D model is a blockout and must be refined against the supplied frame archive for closer fidelity. The link/comment CTA from the source ending is intentionally omitted.
-
-## Performance notes
-- Renderer pixel ratio is capped at 1.35.
-- WebGL antialiasing is disabled.
-- No per-frame React state updates.
-- The Three.js scene uses procedural geometry and disposes resources on unmount.
-- Only transforms and opacity are used for DOM animation.
+## Notes
+- Keep `public/frames/` available when deploying. It is generated locally by the import command and should be committed or otherwise deployed with the app.
+- The source frames are the visual source of truth. No new 3D scene or comment/link CTA is added.
+- Check `journal.md` for the development log, decisions, and errors.
