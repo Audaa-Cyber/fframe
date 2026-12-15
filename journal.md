@@ -1,0 +1,41 @@
+# FFRAME Development Journal
+
+This file records implementation decisions, repository inspections, commands/tool operations, test outcomes, and errors. Newest entries are appended at the bottom.
+
+## 2026-12-16 — Correcting the animation approach
+
+### User direction
+- The experience must be mobile-only.
+- The supplied 187 extracted frames (10 fps) are the actual visual source.
+- Scrolling must scrub through those original frames in order, and reverse scrolling must move backward through them.
+- Do not replace the video with newly modeled or procedurally reconstructed scenes.
+- Remove the link/comment CTA from the ending.
+- Keep this journal updated with work performed and errors encountered.
+
+### Repository inspection
+- Repository: `Audaa-Cyber/fframe`.
+- Existing stack: React + Vite + GSAP + ScrollTrigger + Three.js.
+- Existing `src/App.jsx` pinned a stage and animated text, while `src/components/ThreeStage.jsx` generated a procedural statue and laptop. This does not satisfy the user's frame-sequence requirement.
+- Existing `scripts/import-frames.mjs` copied the archive into `public/reference-frames/`, treating the frames as references rather than runtime assets.
+- Existing README explicitly described native 3D reconstruction as the intended production approach. That direction is being reversed.
+- Existing scene copy included a product URL as copy, but no separate comments section/link UI was found in the inspected app. The final sequence will not add a comment/link CTA overlay; source frames themselves remain unchanged.
+
+### Supplied frame archive inspection
+- Archive: `From_Klickpin_com-_1029142952365661463-pin-id-1029142952365661463_frames.zip`.
+- 187 JPEG frames, numbered `frame_001.jpg` through `frame_187.jpg`.
+- ZIP size: 53,512,895 bytes.
+- Uncompressed JPEG payload: 53,466,275 bytes.
+- Sampled frame dimensions: 720 × 1280.
+- Tested WebP conversion with Pillow at quality 72: three sample frames reduced from about 280–308 KB each to about 30 KB each.
+- Full archive WebP estimate from a local conversion-size pass: 4,649,704 bytes (about 4.43 MiB), average about 24.3 KiB per frame. This is an estimate of converted output size, not yet a committed asset bundle.
+
+### Work performed in this correction
+- Replacing the procedural 3D scene with a canvas-based image sequence.
+- Mapping ScrollTrigger progress to frame indices (0–186); the canvas displays the exact supplied frames and supports reverse scrubbing.
+- Updating the import script to convert the JPEG archive into optimized WebP files under `public/frames/`.
+- Removing Three.js from the application dependency plan; GSAP + ScrollTrigger remain the scroll animation controller.
+- Keeping the frame images as the actual visuals, with no invented 3D replacement or added comment/link overlay.
+
+### Errors and failed lookups
+- Repository file lookups for `src/index.css`, `src/components/Experience.jsx`, `src/components/Scene.jsx`, `src/animations/timeline.js`, and `public/favicon.svg` returned GitHub 404 / NOT_FOUND because those paths do not exist in the current repository. The actual files were found at `src/styles.css`, `src/components/ThreeStage.jsx`, and `src/sceneCopy.js`.
+- No production build or browser test has been run as part of this correction yet. Do not treat the corrected implementation as verified until those checks pass.
