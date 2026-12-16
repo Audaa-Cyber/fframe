@@ -23,10 +23,6 @@ export default function FrameSequence({ controllerRef, onReady, onError }) {
     let disposed = false;
     let didBecomeReady = false;
     let resizeObserver;
-    let lastFrameUpdate = 0;
-    let pendingFrame = null;
-    let frameUpdateTimer = null;
-    const FRAME_INTERVAL = 250;
 
     const draw = (image) => {
       if (disposed || !image?.naturalWidth) return;
