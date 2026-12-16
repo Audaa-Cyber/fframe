@@ -104,11 +104,6 @@ export default function App() {
             <span className="chapter-eyebrow">{CHAPTERS[chapter].eyebrow}</span>
             <p key={chapter}>{CHAPTERS[chapter].title}</p>
           </div>
-          <footer className="interface-bottom">
-            <span className="sequence-count">170 FRAMES <i>·</i> ONE EXPERIENCE</span>
-            <span className="scroll-cue"><span className="scroll-dot" /> SCROLL TO EXPLORE</span>
-            <span className="sequence-index">FF / 001</span>
-          </footer>
           <div className="end-mark" aria-hidden="true">END OF SEQUENCE <span>↗</span></div>
           <span className="sr-only">Scroll down to advance through the original frames. Scroll up to reverse.</span>
         </div>
